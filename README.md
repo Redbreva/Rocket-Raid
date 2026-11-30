@@ -53,6 +53,15 @@ Also: `M` mute, `G` display mode, `F` (or `⌃⌘F`) full screen.
 On a DualSense, `R2` has a gun-trigger break and the light bar shows your fuel. Both DualSense and Xbox
 controllers get impact haptics. Pair either over Bluetooth in System Settings before launching.
 
+## Installing a release
+
+1. Download `Sortie-v1.0-macOS-arm64.dmg` (or the `.zip`) from the
+   [Releases](https://github.com/Redbreva/Rocket-Raid/releases) page. It needs a Mac with Apple silicon and macOS 14 or later.
+2. Open the disk image and drag **Sortie** into **Applications**.
+3. The app is ad-hoc signed, not notarised, so macOS blocks it the first time. Try to open it once, then go to
+   **System Settings → Privacy & Security** and click **Open Anyway**. Or run
+   `xattr -dr com.apple.quarantine /Applications/Sortie.app` in Terminal.
+
 ## Building and running
 
 Needs macOS 14 or later and Xcode (Swift 5.10+).
