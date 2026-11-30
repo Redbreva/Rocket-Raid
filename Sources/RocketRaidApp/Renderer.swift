@@ -1,7 +1,7 @@
 import Metal
 import MetalKit
 import simd
-import SortieCore
+import RocketRaidCore
 
 /// One sprite quad. `color` is premultiplied; alpha 0 gives additive blending.
 struct SpriteInstance {
@@ -112,7 +112,7 @@ final class Renderer {
         do {
             try buildPipelines()
         } catch {
-            NSLog("Sortie: shader build failed: \(error)")
+            NSLog("Rocket Raid: shader build failed: \(error)")
             return nil
         }
         atlasTexture = makeAtlasTexture()

@@ -2,23 +2,23 @@
 import PackageDescription
 
 let package = Package(
-    name: "Sortie",
+    name: "RocketRaid",
     platforms: [
         .macOS(.v14)
     ],
     products: [
-        .library(name: "SortieCore", targets: ["SortieCore"]),
-        .executable(name: "SortieApp", targets: ["SortieApp"])
+        .library(name: "RocketRaidCore", targets: ["RocketRaidCore"]),
+        .executable(name: "RocketRaidApp", targets: ["RocketRaidApp"])
     ],
     targets: [
         .target(
-            name: "SortieCore",
-            path: "Sources/SortieCore"
+            name: "RocketRaidCore",
+            path: "Sources/RocketRaidCore"
         ),
         .executableTarget(
-            name: "SortieApp",
-            dependencies: ["SortieCore"],
-            path: "Sources/SortieApp",
+            name: "RocketRaidApp",
+            dependencies: ["RocketRaidCore"],
+            path: "Sources/RocketRaidApp",
             linkerSettings: [
                 .linkedFramework("AppKit"),
                 .linkedFramework("Metal"),
@@ -29,9 +29,9 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "SortieCoreTests",
-            dependencies: ["SortieCore"],
-            path: "Tests/SortieCoreTests"
+            name: "RocketRaidCoreTests",
+            dependencies: ["RocketRaidCore"],
+            path: "Tests/RocketRaidCoreTests"
         )
     ]
 )

@@ -1,6 +1,6 @@
 import Foundation
 import simd
-import SortieCore
+import RocketRaidCore
 
 struct Particle {
     var p: SIMD2<Float>

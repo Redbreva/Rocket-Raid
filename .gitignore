@@ -11,7 +11,7 @@ Package.resolved
 **/.DS_Store
 
 # Bundled app & release artifacts
-Sortie.app/
+Rocket Raid.app/
 *.iconset/
 assets/AppIcon.icns
 dist/

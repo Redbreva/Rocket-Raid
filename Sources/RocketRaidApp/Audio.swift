@@ -98,7 +98,7 @@ final class AudioEngine {
             try engine.start()
             running = true
         } catch {
-            NSLog("Sortie: audio unavailable: \(error)")
+            NSLog("Rocket Raid: audio unavailable: \(error)")
         }
     }
 
@@ -496,7 +496,7 @@ struct Song {
         return (octave + 1) * 12 + semis
     }
 
-    // An original theme for SORTIE: brisk E-minor gallop over a pumping bass.
+    // An original theme for ROCKET RAID: brisk E-minor gallop over a pumping bass.
     static let title: Song = {
         let lead = """
         E5 - B4 E5 G5 - F#5 E5 D5 - B4 - D5 - E5 - | E5 - B4 E5 G5 - A5 G5 B5 - - - A5 - G5 - |

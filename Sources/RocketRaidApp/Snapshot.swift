@@ -1,10 +1,10 @@
 import AppKit
 import ImageIO
 import Metal
-import SortieCore
+import RocketRaidCore
 import UniformTypeIdentifiers
 
-/// Renders staged scenes to PNG files without opening a window (`SortieApp --snapshot <dir>`).
+/// Renders staged scenes to PNG files without opening a window (`RocketRaidApp --snapshot <dir>`).
 enum Snapshot {
     static func run(outputDirectory: String) {
         guard let device = MTLCreateSystemDefaultDevice(), let renderer = Renderer(device: device) else {

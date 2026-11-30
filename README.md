@@ -1,4 +1,4 @@
-# SORTIE
+# ROCKET RAID
 
 An original low-level strike shooter for macOS, in the spirit of the side-scrolling 8-bit home-micro shooters
 of the early 1980s but built to current standards: Retina Metal rendering with HDR bloom, dynamic lighting,
@@ -37,7 +37,7 @@ Bomb or shoot fuel depots to keep your tanks topped up, and destroy the command 
   command core are original vector designs drawn with Core Graphics at high resolution.
 - **Sound**: a real-time chip synthesiser (square waves and LFSR noise) with filtering and reverb. It plays
   laser zaps, whistling bombs, rocket launches, explosions, low-fuel warnings, an original title theme and jingles.
-- **High scores**: top 8 with initials, saved to `~/Library/Application Support/Sortie/highscores.json`.
+- **High scores**: top 8 with initials, saved to `~/Library/Application Support/Rocket Raid/highscores.json`.
 
 ## Controls
 
@@ -55,12 +55,12 @@ controllers get impact haptics. Pair either over Bluetooth in System Settings be
 
 ## Installing a release
 
-1. Download `Sortie-v1.0-macOS-arm64.dmg` (or the `.zip`) from the
+1. Download `Rocket-Raid-v1.1-macOS-arm64.dmg` (or the `.zip`) from the
    [Releases](https://github.com/Redbreva/Rocket-Raid/releases) page. It needs a Mac with Apple silicon and macOS 14 or later.
-2. Open the disk image and drag **Sortie** into **Applications**.
+2. Open the disk image and drag **Rocket Raid** into **Applications**.
 3. The app is ad-hoc signed, not notarised, so macOS blocks it the first time. Try to open it once, then go to
    **System Settings → Privacy & Security** and click **Open Anyway**. Or run
-   `xattr -dr com.apple.quarantine /Applications/Sortie.app` in Terminal.
+   `xattr -dr com.apple.quarantine "/Applications/Rocket Raid.app"` in Terminal.
 
 ## Building and running
 
@@ -68,7 +68,7 @@ Needs macOS 14 or later and Xcode (Swift 5.10+).
 
 ```zsh
 ./bundle_app.sh
-open Sortie.app
+open "Rocket Raid.app"
 ```
 
 Run the tests (course layout, passable corridor, object placement, scoring, fuel, mission completion):
@@ -80,23 +80,23 @@ swift test
 Render the screenshot set without opening a window:
 
 ```zsh
-.build/release/SortieApp --snapshot snapshots
+.build/release/RocketRaidApp --snapshot snapshots
 ```
 
 Make release packages (DMG, zip, checksums in `dist/`):
 
 ```zsh
-./package_release.sh 1.0
+./package_release.sh 1.1
 ```
 
 ## Layout
 
 | Path | What |
 |---|---|
-| `Sources/SortieCore/Course.swift` | Seeded sector generation (terrain, ceilings, city blocks, fortress), distance field |
-| `Sources/SortieCore/Game.swift` | Ship, weapons, enemies, fuel, scoring and sector flow |
-| `Sources/SortieApp/Renderer.swift`, `Shaders.swift` | Metal pipeline and shaders |
-| `Sources/SortieApp/Art.swift`, `Atlas.swift`, `IconRenderer.swift` | Procedural sprite art, glyphs, app icon |
-| `Sources/SortieApp/GameScene.swift`, `Effects.swift`, `Batch.swift` | Screens, camera, HUD, particles |
-| `Sources/SortieApp/Audio.swift` | Chip synthesiser and music |
-| `Sources/SortieApp/Input.swift`, `main.swift` | Keyboard, mouse, trackpad, controllers, window |
+| `Sources/RocketRaidCore/Course.swift` | Seeded sector generation (terrain, ceilings, city blocks, fortress), distance field |
+| `Sources/RocketRaidCore/Game.swift` | Ship, weapons, enemies, fuel, scoring and sector flow |
+| `Sources/RocketRaidApp/Renderer.swift`, `Shaders.swift` | Metal pipeline and shaders |
+| `Sources/RocketRaidApp/Art.swift`, `Atlas.swift`, `IconRenderer.swift` | Procedural sprite art, glyphs, app icon |
+| `Sources/RocketRaidApp/GameScene.swift`, `Effects.swift`, `Batch.swift` | Screens, camera, HUD, particles |
+| `Sources/RocketRaidApp/Audio.swift` | Chip synthesiser and music |
+| `Sources/RocketRaidApp/Input.swift`, `main.swift` | Keyboard, mouse, trackpad, controllers, window |

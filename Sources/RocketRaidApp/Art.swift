@@ -2,7 +2,7 @@ import AppKit
 import CoreGraphics
 import CoreText
 
-/// Original sprite art for SORTIE, drawn procedurally so it stays crisp at any resolution.
+/// Original sprite art for ROCKET RAID, drawn procedurally so it stays crisp at any resolution.
 /// Every design is drawn in its own design space (y up) and scaled into the atlas cell.
 enum Art {
     typealias Add = (_ name: String, _ w: Int, _ h: Int, _ design: CGSize?, _ draw: @escaping (CGContext) -> Void) -> Void
@@ -553,17 +553,17 @@ enum Art {
     // MARK: Logo
 
     static func drawLogo(_ ctx: CGContext) {
-        let font = CTFontCreateWithName("AvenirNextCondensed-HeavyItalic" as CFString, 230, nil)
-        let attr = NSAttributedString(string: "SORTIE", attributes: [
+        let font = CTFontCreateWithName("AvenirNextCondensed-HeavyItalic" as CFString, 180, nil)
+        let attr = NSAttributedString(string: "ROCKET RAID", attributes: [
             NSAttributedString.Key(kCTFontAttributeName as String): font,
-            NSAttributedString.Key(kCTKernAttributeName as String): 26
+            NSAttributedString.Key(kCTKernAttributeName as String): 10
         ])
         let line = CTLineCreateWithAttributedString(attr)
         let w = CTLineGetTypographicBounds(line, nil, nil, nil)
-        let origin = CGPoint(x: (1100 - CGFloat(w)) / 2 + 13, y: 62)
+        let origin = CGPoint(x: (1100 - CGFloat(w)) / 2 + 5, y: 80)
         // Speed streaks behind the letters
         for k in 0..<6 {
-            let y = 90 + CGFloat(k) * 22
+            let y = 100 + CGFloat(k) * 18
             let len = 260 + CGFloat(k % 3) * 120
             let g = CGGradient(colorsSpace: CGColorSpace(name: CGColorSpace.sRGB),
                                colors: [rgb(1, 0.5, 0.15, 0), rgb(1, 0.55, 0.2, 0.55)] as CFArray, locations: nil)!
@@ -594,9 +594,9 @@ enum Art {
         let g = CGGradient(colorsSpace: CGColorSpace(name: CGColorSpace.sRGB),
                            colors: [rgb(1, 1, 0.92), rgb(1, 0.85, 0.4), rgb(1, 0.45, 0.12), rgb(0.7, 0.12, 0.08), rgb(1, 0.6, 0.3)] as CFArray,
                            locations: [0, 0.35, 0.55, 0.75, 1])!
-        ctx.drawLinearGradient(g, start: CGPoint(x: 0, y: 230), end: CGPoint(x: 0, y: 62), options: [])
+        ctx.drawLinearGradient(g, start: CGPoint(x: 0, y: 215), end: CGPoint(x: 0, y: 80), options: [])
         ctx.setFillColor(rgb(0.15, 0.03, 0.02, 0.45))
-        for k in 0..<5 { ctx.fill(CGRect(x: 0, y: 92 + CGFloat(k) * 9, width: 1100, height: 2.2)) }
+        for k in 0..<5 { ctx.fill(CGRect(x: 0, y: 102 + CGFloat(k) * 8, width: 1100, height: 2.2)) }
         ctx.restoreGState()
 
         ctx.saveGState()

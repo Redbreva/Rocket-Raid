@@ -1,5 +1,5 @@
 import XCTest
-@testable import SortieCore
+@testable import RocketRaidCore
 
 final class CourseTests: XCTestCase {
     static let course = Course()
