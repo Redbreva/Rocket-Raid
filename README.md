@@ -1,0 +1,93 @@
+# SORTIE
+
+An original low-level strike shooter for macOS, in the spirit of the side-scrolling 8-bit home-micro shooters
+of the early 1980s but built to current standards: Retina Metal rendering with HDR bloom, dynamic lighting,
+procedural terrain and cities, particle effects, haptics and full controller support.
+
+The ground scrolls continuously. Fly low through six hostile sectors with a forward laser and gravity bombs.
+Bomb or shoot fuel depots to keep your tanks topped up, and destroy the command core at the end of the fortress.
+
+![Title](docs/00_title.png)
+![Metropolis](docs/05_sector_5.png)
+
+## Features
+
+- **Six original sectors**, then a faster, more aggressive second loop:
+
+  | Sector | Hazard |
+  |---|---|
+  | **Highlands** | Ground rockets that launch as you pass |
+  | **Drone Field** | Packs of interceptor drones, some of them homing |
+  | **Meteor Belt** | Indestructible meteors streaking in low |
+  | **Caverns** | A ceiling that closes in, with stalactites |
+  | **Metropolis** | Thread the towers; targets sit on the rooftops |
+  | **Fortress** | Armoured ceilings and bastions, then the command core. Miss it and you go round again |
+
+- **Rules**: fuel burns constantly and depots refill it. Rockets score 50 on the ground and 80 in the air,
+  depots 150, drones 100, and radar beacons 100–300. Extra ship every 10,000. A sector progress strip runs
+  across the top.
+- **Renderer** (Metal, everything drawn in code):
+  - Distance-field terrain with strata, topsoil, cratered regolith, lit tower blocks and riveted fortress plate,
+    each outlined in its sector's glowing primary colour.
+  - Dynamic lights with soft shadows from the engine, rocket exhaust, meteors, laser bolts and explosions.
+  - Parallax mountain ranges and a city skyline, a lit moon, stars and cavern back-walls.
+  - HDR bloom with ACES tone mapping.
+  - Three display modes (`G`): **Modern HD**, **Arcade CRT** and **8-Colour Micro**.
+- **Art**: the strike craft, ground-to-air rockets, launch pads, fuel depots, radar beacons, drones, meteors and
+  command core are original vector designs drawn with Core Graphics at high resolution.
+- **Sound**: a real-time chip synthesiser (square waves and LFSR noise) with filtering and reverb. It plays
+  laser zaps, whistling bombs, rocket launches, explosions, low-fuel warnings, an original title theme and jingles.
+- **High scores**: top 8 with initials, saved to `~/Library/Application Support/Sortie/highscores.json`.
+
+## Controls
+
+| Action | Keyboard | Mouse / trackpad | DualSense | Xbox |
+|---|---|---|---|---|
+| Fly | `←` `→` `↑` `↓` or `W` `A` `S` `D` | The ship follows the pointer | Left stick or D-pad | Left stick or D-pad |
+| Fire laser | `Space`, `Return` or `J` | Click and hold | `R2`, `✕` or `R1` | `RT`, `A` or `RB` |
+| Drop bomb | `Shift`, `Z`, `X` or `B` | Right click / two-finger click / Force Click | `L2`, `□`, `L1` or `○` | `LT`, `X`, `LB` or `B` |
+| Pause | `Esc` or `P` | | Options | Menu |
+
+Also: `M` mute, `G` display mode, `F` (or `⌃⌘F`) full screen.
+
+On a DualSense, `R2` has a gun-trigger break and the light bar shows your fuel. Both DualSense and Xbox
+controllers get impact haptics. Pair either over Bluetooth in System Settings before launching.
+
+## Building and running
+
+Needs macOS 14 or later and Xcode (Swift 5.10+).
+
+```zsh
+./bundle_app.sh
+open Sortie.app
+```
+
+Run the tests (course layout, passable corridor, object placement, scoring, fuel, mission completion):
+
+```zsh
+swift test
+```
+
+Render the screenshot set without opening a window:
+
+```zsh
+.build/release/SortieApp --snapshot snapshots
+```
+
+Make release packages (DMG, zip, checksums in `dist/`):
+
+```zsh
+./package_release.sh 1.0
+```
+
+## Layout
+
+| Path | What |
+|---|---|
+| `Sources/SortieCore/Course.swift` | Seeded sector generation (terrain, ceilings, city blocks, fortress), distance field |
+| `Sources/SortieCore/Game.swift` | Ship, weapons, enemies, fuel, scoring and sector flow |
+| `Sources/SortieApp/Renderer.swift`, `Shaders.swift` | Metal pipeline and shaders |
+| `Sources/SortieApp/Art.swift`, `Atlas.swift`, `IconRenderer.swift` | Procedural sprite art, glyphs, app icon |
+| `Sources/SortieApp/GameScene.swift`, `Effects.swift`, `Batch.swift` | Screens, camera, HUD, particles |
+| `Sources/SortieApp/Audio.swift` | Chip synthesiser and music |
+| `Sources/SortieApp/Input.swift`, `main.swift` | Keyboard, mouse, trackpad, controllers, window |
