@@ -64,26 +64,28 @@ controllers get impact haptics. Pair either over Bluetooth in System Settings be
 
 ## Building and running
 
+Everything builds outside iCloud Drive, in `~/Developer/Builds/Rocket-Raid` (`ROCKET_RAID_BUILD_DIR` to change it).
+
 Needs macOS 14 or later and Xcode (Swift 5.10+).
 
 ```zsh
 ./bundle_app.sh
-open "Rocket Raid.app"
+open ~/Developer/Builds/Rocket-Raid/"Rocket Raid.app"
 ```
 
 Run the tests (course layout, passable corridor, object placement, scoring, fuel, mission completion):
 
 ```zsh
-swift test
+./run_tests.sh
 ```
 
 Render the screenshot set without opening a window:
 
 ```zsh
-.build/release/RocketRaidApp --snapshot snapshots
+~/Developer/Builds/Rocket-Raid/.build/release/RocketRaidApp --snapshot ~/Developer/Builds/Rocket-Raid/snapshots
 ```
 
-Make release packages (DMG, zip, checksums in `dist/`):
+Make release packages (DMG, zip, checksums in `~/Developer/Builds/Rocket-Raid/dist/`):
 
 ```zsh
 ./package_release.sh 1.1
