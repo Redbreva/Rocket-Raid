@@ -102,3 +102,7 @@ Make release packages (DMG, zip, checksums in `~/Developer/Builds/Rocket-Raid/di
 | `Sources/RocketRaidApp/GameScene.swift`, `Effects.swift`, `Batch.swift` | Screens, camera, HUD, particles |
 | `Sources/RocketRaidApp/Audio.swift` | Chip synthesiser and music |
 | `Sources/RocketRaidApp/Input.swift`, `main.swift` | Keyboard, mouse, trackpad, controllers, window |
+
+## User Guide
+
+The illustrated user guide, `Rocket_Raid_UserGuide.pdf`, is packed beside the app in the release downloads (from the next release on). The guide is built from `docs/guide/Rocket_Raid_UserGuide.md` by `python3 docs/guide/build_guide.py` (it needs `wordcraft-cli`, and Swift to check the page layout): the PDF is not kept in the repository, and `./package_release.sh` rebuilds it.
