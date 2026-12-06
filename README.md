@@ -1,4 +1,4 @@
-# ROCKET RAID
+# Rocket Raid — v1.1
 
 An original low-level strike shooter for macOS, in the spirit of the side-scrolling 8-bit home-micro shooters
 of the early 1980s but built to current standards: Retina Metal rendering with HDR bloom, dynamic lighting,
@@ -7,10 +7,27 @@ procedural terrain and cities, particle effects, haptics and full controller sup
 The ground scrolls continuously. Fly low through six hostile sectors with a forward laser and gravity bombs.
 Bomb or shoot fuel depots to keep your tanks topped up, and destroy the command core at the end of the fortress.
 
-![Title](docs/00_title.png)
-![Metropolis](docs/05_sector_5.png)
+## Gallery
 
-## Features
+| Title screen | Metropolis |
+|---|---|
+| ![Title screen](docs/00_title.png) | ![Metropolis](docs/05_sector_5.png) |
+
+## Downloads
+
+| Release | What | Files |
+|---|---|---|
+| **v1.1** | Current version (this code) | `Rocket-Raid-v1.1-macOS-arm64.dmg`, `Rocket-Raid-v1.1-macOS-arm64.zip` |
+| **v1.0** | First release, as Sortie | `Sortie-v1.0-macOS-arm64.dmg`, `Sortie-v1.0-macOS-arm64.zip` |
+
+1. Download `Rocket-Raid-v1.1-macOS-arm64.dmg` (or the `.zip`) from the
+   [Releases](https://github.com/Redbreva/Rocket-Raid/releases) page. It needs a Mac with Apple silicon and macOS 14 or later.
+2. Open the disk image and drag **Rocket Raid** into **Applications**.
+3. The app is ad-hoc signed, not notarised, so macOS blocks it the first time. Try to open it once, then go to
+   **System Settings → Privacy & Security** and click **Open Anyway**. Or run
+   `xattr -dr com.apple.quarantine "/Applications/Rocket Raid.app"` in Terminal.
+
+## Key Features
 
 - **Six original sectors**, then a faster, more aggressive second loop:
 
@@ -53,16 +70,13 @@ Also: `M` mute, `G` display mode, `F` (or `⌃⌘F`) full screen.
 On a DualSense, `R2` has a gun-trigger break and the light bar shows your fuel. Both DualSense and Xbox
 controllers get impact haptics. Pair either over Bluetooth in System Settings before launching.
 
-## Installing a release
+## User Guide
 
-1. Download `Rocket-Raid-v1.1-macOS-arm64.dmg` (or the `.zip`) from the
-   [Releases](https://github.com/Redbreva/Rocket-Raid/releases) page. It needs a Mac with Apple silicon and macOS 14 or later.
-2. Open the disk image and drag **Rocket Raid** into **Applications**.
-3. The app is ad-hoc signed, not notarised, so macOS blocks it the first time. Try to open it once, then go to
-   **System Settings → Privacy & Security** and click **Open Anyway**. Or run
-   `xattr -dr com.apple.quarantine "/Applications/Rocket Raid.app"` in Terminal.
+The illustrated user guide, `Rocket_Raid_UserGuide.pdf`, is packed beside the app in the release downloads (from the next release on).
 
-## Building and running
+It is built from `docs/guide/Rocket_Raid_UserGuide.md` by `python3 docs/guide/build_guide.py` (it needs `wordcraft-cli`, and Swift to check the page layout). Edit the Markdown, not the PDF: the PDF is not kept in the repository, and `./package_release.sh` rebuilds it.
+
+## Building & Testing
 
 Everything builds outside iCloud Drive, in `~/Developer/Builds/Rocket-Raid` (`ROCKET_RAID_BUILD_DIR` to change it).
 
@@ -91,7 +105,7 @@ Make release packages (DMG, zip, checksums in `~/Developer/Builds/Rocket-Raid/di
 ./package_release.sh 1.1
 ```
 
-## Layout
+## Project Structure
 
 | Path | What |
 |---|---|
@@ -102,7 +116,3 @@ Make release packages (DMG, zip, checksums in `~/Developer/Builds/Rocket-Raid/di
 | `Sources/RocketRaidApp/GameScene.swift`, `Effects.swift`, `Batch.swift` | Screens, camera, HUD, particles |
 | `Sources/RocketRaidApp/Audio.swift` | Chip synthesiser and music |
 | `Sources/RocketRaidApp/Input.swift`, `main.swift` | Keyboard, mouse, trackpad, controllers, window |
-
-## User Guide
-
-The illustrated user guide, `Rocket_Raid_UserGuide.pdf`, is packed beside the app in the release downloads (from the next release on). The guide is built from `docs/guide/Rocket_Raid_UserGuide.md` by `python3 docs/guide/build_guide.py` (it needs `wordcraft-cli`, and Swift to check the page layout): the PDF is not kept in the repository, and `./package_release.sh` rebuilds it.
