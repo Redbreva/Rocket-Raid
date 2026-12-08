@@ -16,6 +16,21 @@ public struct InputState: Sendable {
         self.fire = fire
         self.bomb = bomb
     }
+
+    /// Shapes an analogue thumbstick vector (-1...1 per axis) with a small radial deadzone
+    /// and a progressive non-linear response curve: fine precision for small deflections,
+    /// ramping smoothly up to full authority at full stick (extra gentle vertically).
+    public static func shapeStick(_ raw: Vec2) -> Vec2 {
+        let len = raw.length
+        let dead = 0.10
+        guard len > dead else { return .zero }
+        let scaled = min(1.0, (len - dead) / (1.0 - dead))
+        let sx = (raw.x / len) * scaled
+        let sy = (raw.y / len) * scaled
+        let cx = (sx >= 0 ? 1.0 : -1.0) * (0.30 * abs(sx) + 0.70 * pow(abs(sx), 2.0))
+        let cy = (sy >= 0 ? 1.0 : -1.0) * (0.22 * abs(sy) + 0.78 * pow(abs(sy), 2.5))
+        return Vec2(cx, cy)
+    }
 }
 
 // MARK: - Entities
@@ -269,7 +284,7 @@ public final class Game {
     }
 
     private func updateShip(_ input: InputState, dt: Double) {
-        let speedX = 240.0, speedY = 260.0
+        let speedX = 235.0, speedY = 235.0
         var desired: Vec2
         if let t = input.target {
             let d = t - ship.position
@@ -281,10 +296,11 @@ public final class Game {
             // Out of fuel: the engine dies and the ship sinks.
             desired = Vec2(-40, -150)
         }
-        // Smooth response
-        let k = min(1, dt * 12)
+        // Smooth response (slightly gentler vertically for fine cave alignment)
+        let kx = min(1, dt * 10.0)
+        let ky = min(1, dt * 8.5)
         let rel = Vec2(ship.velocity.x - scrollSpeed, ship.velocity.y)
-        let newRel = rel + (desired - rel) * k
+        let newRel = Vec2(rel.x + (desired.x - rel.x) * kx, rel.y + (desired.y - rel.y) * ky)
         ship.velocity = Vec2(newRel.x + scrollSpeed, newRel.y)
         ship.position += ship.velocity * dt
         ship.pitch = clamp(newRel.y / speedY, -1, 1)

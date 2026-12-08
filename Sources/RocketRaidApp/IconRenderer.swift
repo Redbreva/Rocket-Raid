@@ -18,55 +18,133 @@ enum IconRenderer {
         ctx.saveGState()
         ctx.setShadow(offset: CGSize(width: 0, height: -14), blur: 30, color: Art.rgb(0, 0, 0, 0.5))
         ctx.addPath(shape)
-        ctx.setFillColor(Art.rgb(0.05, 0.02, 0.05))
+        ctx.setFillColor(Art.rgb(0.06, 0.02, 0.03))
         ctx.fillPath()
         ctx.restoreGState()
 
         ctx.saveGState()
         ctx.addPath(shape)
         ctx.clip()
-        // Dusk sky
-        Art.linear(ctx, shape, [Art.rgb(0.03, 0.03, 0.12), Art.rgb(0.42, 0.18, 0.3), Art.rgb(0.95, 0.45, 0.2)],
-                   CGPoint(x: 0, y: S - inset), CGPoint(x: 0, y: inset + 220), locations: [0, 0.65, 1])
-        var r = SplitMix(seed: 5)
-        for _ in 0..<50 {
-            let x = inset + CGFloat(r.unit()) * tile.width, y = 560 + CGFloat(r.unit()) * 360
-            let rad = 1.5 + CGFloat(r.unit()) * 2.5
-            ctx.setFillColor(Art.rgb(1, 1, 1, 0.4 + CGFloat(r.unit()) * 0.6))
+
+        // Volcanic cavern interior: obsidian-crimson above -> fiery amber-orange trench glow below
+        Art.linear(ctx, shape,
+                   [Art.rgb(0.078, 0.024, 0.039), Art.rgb(0.239, 0.067, 0.078), Art.rgb(0.620, 0.204, 0.071)],
+                   CGPoint(x: inset + 120, y: S - inset), CGPoint(x: S - inset, y: inset + 180),
+                   locations: [0, 0.55, 1])
+
+        // Subtle heat haze / trench glow behind the launching rocket
+        Art.radial(ctx, [Art.rgb(1.0, 0.48, 0.12, 0.42), Art.rgb(1.0, 0.22, 0.05, 0)],
+                   center: CGPoint(x: 735, y: 315), radius: 260)
+
+        // Diagonal heat streaks and floating volcanic embers (no moon, no stars)
+        var r = SplitMix(seed: 19)
+        for k in 0..<5 {
+            let y = 390 + CGFloat(k) * 78
+            let x0 = 130 + CGFloat(k % 2) * 55
+            Art.stroke(ctx, Art.path([(x0, y), (x0 + 230, y - 42)], close: false),
+                       Art.rgb(1, 0.52, 0.18, 0.09), 5)
+        }
+        for _ in 0..<36 {
+            let x = inset + 20 + CGFloat(r.unit()) * (tile.width - 40)
+            let y = 260 + CGFloat(r.unit()) * 510
+            let rad = 2.0 + CGFloat(r.unit()) * 3.5
+            ctx.setFillColor(Art.rgb(1.0, 0.55 + CGFloat(r.unit()) * 0.35, 0.18, 0.45 + CGFloat(r.unit()) * 0.45))
             ctx.fillEllipse(in: CGRect(x: x, y: y, width: rad, height: rad))
         }
-        Art.radial(ctx, [Art.rgb(1, 0.95, 0.85), Art.rgb(0.8, 0.7, 0.6)], center: CGPoint(x: 700, y: 760), radius: 90,
-                   clip: Art.circle(720, 750, 70))
-        // Mountains with a glowing ridge line
-        var pts: [(CGFloat, CGFloat)] = [(inset, inset)]
-        let ridge: [(CGFloat, CGFloat)] = [(inset, 330), (220, 420), (330, 300), (430, 470), (560, 320), (660, 380), (760, 280),
-                                           (860, 360), (S - inset, 300)]
-        pts.append(contentsOf: ridge)
-        pts.append((S - inset, inset))
-        let land = Art.path(pts)
-        Art.linear(ctx, land, [Art.rgb(0.42, 0.32, 0.22), Art.rgb(0.1, 0.07, 0.05)], CGPoint(x: 0, y: 470), CGPoint(x: 0, y: inset))
-        let ridgeLine = Art.path(ridge, close: false)
-        Art.stroke(ctx, ridgeLine, Art.rgb(0.35, 1, 0.35, 0.25), 30)
-        Art.stroke(ctx, ridgeLine, Art.rgb(0.35, 1, 0.35, 0.7), 12)
-        Art.stroke(ctx, ridgeLine, Art.rgb(0.85, 1, 0.85), 4)
-        // A rocket climbing from the ridge
+
+        // Cavern floor with flat pad & FUEL depot ledges and fiery orange/amber rim glow
+        let floorRidge: [(CGFloat, CGFloat)] = [
+            (inset, 270), (162, 242), (282, 242), (312, 240), (508, 240),
+            (558, 200), (635, 255), (735, 236), (822, 315), (S - inset, 265)
+        ]
+        var floorPts: [(CGFloat, CGFloat)] = [(inset, inset)]
+        floorPts.append(contentsOf: floorRidge)
+        floorPts.append((S - inset, inset))
+        let floorPoly = Art.path(floorPts)
+        Art.linear(ctx, floorPoly, [Art.rgb(0.28, 0.14, 0.10), Art.rgb(0.08, 0.04, 0.04)],
+                   CGPoint(x: 0, y: 315), CGPoint(x: 0, y: inset))
+        let floorEdge = Art.path(floorRidge, close: false)
+        Art.stroke(ctx, floorEdge, Art.rgb(1.0, 0.32, 0.08, 0.28), 28)
+        Art.stroke(ctx, floorEdge, Art.rgb(1.0, 0.54, 0.12, 0.78), 11)
+        Art.stroke(ctx, floorEdge, Art.rgb(1.0, 0.86, 0.45), 3.5)
+
+        // Cavern ceiling overhanging rock mass with matching fiery amber rim glow
+        let ceilingRidge: [(CGFloat, CGFloat)] = [
+            (inset, 778), (218, 742), (336, 806), (470, 738), (602, 798), (735, 754), (840, 792), (S - inset, 758)
+        ]
+        var ceilPts: [(CGFloat, CGFloat)] = [(inset, S - inset)]
+        ceilPts.append(contentsOf: ceilingRidge)
+        ceilPts.append((S - inset, S - inset))
+        let ceilPoly = Art.path(ceilPts)
+        Art.linear(ctx, ceilPoly, [Art.rgb(0.06, 0.03, 0.04), Art.rgb(0.24, 0.12, 0.11)],
+                   CGPoint(x: 0, y: S - inset), CGPoint(x: 0, y: 738))
+        let ceilEdge = Art.path(ceilingRidge, close: false)
+        Art.stroke(ctx, ceilEdge, Art.rgb(1.0, 0.30, 0.08, 0.28), 28)
+        Art.stroke(ctx, ceilEdge, Art.rgb(1.0, 0.52, 0.12, 0.78), 11)
+        Art.stroke(ctx, ceilEdge, Art.rgb(1.0, 0.84, 0.44), 3.5)
+
+        // Background pad + poised rocket on the left shelf
         ctx.saveGState()
-        ctx.translateBy(x: 588, y: 330)
-        ctx.scaleBy(x: 2.6, y: 2.6)
+        ctx.translateBy(x: 175, y: 242)
+        ctx.scaleBy(x: 1.55, y: 1.55)
+        Art.drawPad(ctx)
+        ctx.restoreGState()
+        ctx.saveGState()
+        ctx.translateBy(x: 190.5, y: 254)
+        ctx.scaleBy(x: 1.55, y: 1.55)
         Art.drawRocket(ctx)
         ctx.restoreGState()
-        Art.radial(ctx, [Art.rgb(1, 0.85, 0.5, 0.9), Art.rgb(1, 0.4, 0.1, 0)], center: CGPoint(x: 640, y: 320), radius: 70)
-        // Laser bolt and the strike craft
-        Art.stroke(ctx, Art.path([(560, 560), (900, 560)], close: false), Art.rgb(0.5, 0.95, 1, 0.35), 22)
-        Art.stroke(ctx, Art.path([(600, 560), (900, 560)], close: false), Art.rgb(0.9, 1, 1), 6)
-        Art.radial(ctx, [Art.rgb(0.7, 0.9, 1, 1), Art.rgb(0.6, 0.85, 1, 0)], center: CGPoint(x: 160, y: 570), radius: 90)
+
+        // Iconic FUEL depot on the central cavern ledge
         ctx.saveGState()
-        ctx.translateBy(x: 160, y: 470)
-        ctx.scaleBy(x: 3.4, y: 3.4)
+        ctx.translateBy(x: 320, y: 240)
+        ctx.scaleBy(x: 1.5, y: 1.5)
+        Art.drawDepot(ctx)
+        ctx.restoreGState()
+
+        // Foreground climbing rocket on the right trench with fierce ignition plume
+        Art.radial(ctx, [Art.rgb(1.0, 0.96, 0.78, 0.98), Art.rgb(1.0, 0.52, 0.10, 0.75), Art.rgb(1.0, 0.20, 0.04, 0)],
+                   center: CGPoint(x: 735, y: 292), radius: 105, locations: [0, 0.45, 1])
+        Art.radial(ctx, [Art.rgb(1.0, 0.85, 0.35, 0.95), Art.rgb(1.0, 0.35, 0.06, 0)],
+                   center: CGPoint(x: 735, y: 255), radius: 60)
+        ctx.saveGState()
+        ctx.translateBy(x: 675, y: 295)
+        ctx.scaleBy(x: 3.0, y: 3.0)
+        Art.drawRocket(ctx)
+        ctx.restoreGState()
+
+        // Curved falling bomb arc from the diving ship down toward the FUEL depot
+        let trail = CGMutablePath()
+        trail.move(to: CGPoint(x: 300, y: 508))
+        trail.addQuadCurve(to: CGPoint(x: 432, y: 342), control: CGPoint(x: 412, y: 502))
+        ctx.saveGState()
+        ctx.setLineDash(phase: 0, lengths: [12, 12])
+        Art.stroke(ctx, trail, Art.rgb(1.0, 0.65, 0.20, 0.55), 5)
+        ctx.restoreGState()
+
+        // Falling bomb rotated along the dive arc
+        Art.radial(ctx, [Art.rgb(1.0, 0.70, 0.22, 0.45), Art.rgb(1.0, 0.40, 0.10, 0)],
+                   center: CGPoint(x: 400, y: 446), radius: 42)
+        ctx.saveGState()
+        ctx.translateBy(x: 400, y: 446)
+        ctx.rotate(by: -0.74)
+        ctx.scaleBy(x: 2.0, y: 2.0)
+        ctx.translateBy(x: -20, y: -10)
+        Art.drawBomb(ctx)
+        ctx.restoreGState()
+
+        // Diving low-level strike craft in the upper-left cavern corridor
+        Art.radial(ctx, [Art.rgb(0.65, 0.90, 1.0, 0.92), Art.rgb(0.35, 0.68, 1.0, 0)],
+                   center: CGPoint(x: 158, y: 605), radius: 85)
+        ctx.saveGState()
+        ctx.translateBy(x: 145, y: 528)
+        ctx.rotate(by: -0.175)
+        ctx.scaleBy(x: 3.0, y: 3.0)
         Art.drawShip(ctx)
         ctx.restoreGState()
+
         ctx.restoreGState()
-        Art.stroke(ctx, shape, Art.rgb(1, 1, 1, 0.12), 4)
+        Art.stroke(ctx, shape, Art.rgb(1, 0.78, 0.55, 0.16), 4)
 
         guard let img = ctx.makeImage() else { return }
         let url = URL(fileURLWithPath: path)

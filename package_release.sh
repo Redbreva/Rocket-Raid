@@ -2,12 +2,12 @@
 # Builds Rocket Raid.app and packages it for a GitHub release:
 #   ~/Developer/Builds/Rocket-Raid/dist/Rocket-Raid-v<version>-macOS-arm64.dmg, .zip and SHA256SUMS-v<version>.txt
 # Both downloads hold the app and its PDF user guide, built here from docs/guide/.
-# Usage: ./package_release.sh 1.1
+# Usage: ./package_release.sh 1.2
 # Outside iCloud Drive (ROCKET_RAID_BUILD_DIR to change it), as bundle_app.sh builds.
 set -euo pipefail
 
 cd "$(dirname "$0")"
-VERSION="${1:-1.1}"
+VERSION="${1:-1.2}"
 NAME="Rocket-Raid-v${VERSION}-macOS-arm64"
 BUILD_DIR="${ROCKET_RAID_BUILD_DIR:-$HOME/Developer/Builds/Rocket-Raid}"
 DIST="$BUILD_DIR/dist"

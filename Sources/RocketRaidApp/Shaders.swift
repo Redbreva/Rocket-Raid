@@ -164,6 +164,50 @@ fragment float4 terrainFragment(FSOut in [[stage_in]],
                                 texture2d<float> sdfTex [[texture(0)]],
                                 sampler s [[sampler(0)]]) {
     float2 w = float2(u.cam.x + (in.uv.x - 0.5) * u.cam.z, u.cam.y + (0.5 - in.uv.y) * u.cam.w);
+    if (u.level.w > 0.5) {
+        // Authentic 1982 BBC Micro Rocket Raid / Scramble retro terrain: quantized pixels, pure black sky, crisp sector outline.
+        float2 wq = floor(w / 3.0) * 3.0 + 1.5;
+        float4 fR = sdfTex.sample(s, fieldUV(wq, u));
+        float dR = fR.r;
+        float enclosedR = fR.a;
+        uint2 txR = uint2(clamp(fieldUV(wq, u) * float2(sdfTex.get_width(), sdfTex.get_height()), float2(0.0),
+                                float2(sdfTex.get_width() - 1, sdfTex.get_height() - 1)));
+        int matR = int(sdfTex.read(txR).b + 0.5);
+        float tR = u.params.x;
+        if (dR > 0.0) {
+            float3 skyR = float3(0.0);
+            if (enclosedR < 0.5) {
+                float2 sp = floor(float2(wq.x - u.cam.x * 0.9, wq.y) / 6.0);
+                float sh = hash21(sp + 5.7);
+                if (sh < 0.008) {
+                    float tw = step(0.15, sin(tR * (2.0 + sh * 20.0) + sh * 35.0) * 0.5 + 0.65);
+                    float3 scol = sh < 0.0025 ? float3(0.15, 0.96, 1.0) : (sh < 0.0055 ? float3(1.0, 0.92, 0.15) : float3(1.0));
+                    skyR = scol * tw;
+                }
+            }
+            return float4(skyR, 1.0);
+        }
+        float insideR = -dR;
+        if (insideR < 5.0) {
+            return float4(u.edge.rgb, 1.0);
+        }
+        float3 fillR = u.edge.rgb * 0.24;
+        if (matR == 1) {
+            float2 wi = floor(wq / float2(18.0, 21.0));
+            float2 wc = fract(wq / float2(18.0, 21.0));
+            float win = step(0.28, wc.x) * step(wc.x, 0.72) * step(0.28, wc.y) * step(wc.y, 0.72);
+            float lit = step(0.66, hash21(wi + 17.0));
+            fillR = mix(float3(0.04, 0.08, 0.28), float3(1.0, 0.88, 0.18), win * lit);
+        } else if (matR == 2) {
+            float band = step(5.0, insideR) * step(insideR, 12.0);
+            float stripe = step(0.5, fract((wq.x + wq.y) / 15.0));
+            fillR = mix(float3(0.22, 0.03, 0.04), mix(float3(1.0, 0.82, 0.12), float3(0.04), stripe), band);
+        } else {
+            float checker = fmod(floor(wq.x / 3.0) + floor(wq.y / 3.0), 2.0);
+            fillR = mix(u.edge.rgb * 0.18, float3(0.0), checker * 0.45);
+        }
+        return float4(fillR, 1.0);
+    }
     float4 f = sdfTex.sample(s, fieldUV(w, u));
     float d = f.r;
     float enclosed = f.a;
@@ -381,11 +425,6 @@ fragment float4 compositeFragment(FSOut in [[stage_in]],
     }
 
     float2 suv = uv;
-    if (mode == 2) {
-        // Micro mode: chunky wide pixels like an 8-colour home computer screen.
-        float2 grid = float2(320.0, 256.0);
-        suv = (floor(uv * grid) + 0.5) / grid;
-    }
 
     float3 col;
     if (mode == 0) {
@@ -397,19 +436,14 @@ fragment float4 compositeFragment(FSOut in [[stage_in]],
     } else {
         col = scene.sample(s, suv).rgb;
     }
-    float3 bl = bloom.sample(s, suv).rgb;
-    col += bl * u.a.y;
+    if (mode != 2) {
+        float3 bl = bloom.sample(s, suv).rgb;
+        col += bl * u.a.y;
+    }
     col += u.flash.rgb;
 
     if (mode == 2) {
-        col = aces(col * 1.2);
-        // Ordered dither down to the eight primary colours.
-        int2 pp = int2(floor(uv * float2(320.0, 256.0)));
-        const float bayer[16] = { 0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5 };
-        float th = (bayer[(pp.y & 3) * 4 + (pp.x & 3)] + 0.5) / 16.0;
-        float3 sat = clamp(col + (col - dot(col, float3(0.333))) * 0.6, 0.0, 1.0);
-        col = step(float3(0.5 + (th - 0.5) * 0.45), pow(sat, float3(0.8)));
-        col *= u.a.w;
+        col = aces(col * 1.05) * u.a.w;
         return float4(col, 1.0);
     }
 

@@ -117,4 +117,25 @@ final class GameTests: XCTestCase {
         XCTAssertEqual(store.insert(HighScoreEntry(initials: "abc", score: 999_999, planet: 2)), 0)
         XCTAssertEqual(store.entries.first?.initials, "ABC")
     }
+
+    func testStickCurveIsGentleNearCentreAndFullAtEdge() {
+        XCTAssertEqual(InputState.shapeStick(Vec2(0, 0.05)).length, 0, accuracy: 1e-9)
+
+        let smallY = InputState.shapeStick(Vec2(0, 0.25))
+        XCTAssertGreaterThan(smallY.y, 0)
+        XCTAssertLessThan(smallY.y, 0.08)
+
+        let halfX = InputState.shapeStick(Vec2(0.5, 0)).x
+        let halfY = InputState.shapeStick(Vec2(0, 0.5)).y
+        XCTAssertLessThan(halfY, halfX)
+        XCTAssertLessThan(halfX, 0.5)
+
+        XCTAssertEqual(InputState.shapeStick(Vec2(1, 0)).x, 1.0, accuracy: 1e-6)
+        XCTAssertEqual(InputState.shapeStick(Vec2(0, -1)).y, -1.0, accuracy: 1e-6)
+
+        let samples = [0.15, 0.35, 0.65, 0.90, 1.0].map { InputState.shapeStick(Vec2(0, $0)).y }
+        for i in 1..<samples.count {
+            XCTAssertGreaterThan(samples[i], samples[i - 1])
+        }
+    }
 }

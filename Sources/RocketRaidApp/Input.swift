@@ -131,6 +131,7 @@ final class InputManager {
         mouseRight = false
         mouseMiddle = false
         forceClick = false
+        mouseAimActive = false
     }
 
     // MARK: Per-frame sampling
@@ -179,8 +180,9 @@ final class InputManager {
         // Controller
         if let pad = controller?.extendedGamepad {
             var used = false
-            var v = Vec2(Double(pad.leftThumbstick.xAxis.value), Double(pad.leftThumbstick.yAxis.value))
-            if v.length < 0.15 { v = .zero } else { used = true }
+            let rawStick = Vec2(Double(pad.leftThumbstick.xAxis.value), Double(pad.leftThumbstick.yAxis.value))
+            var v = InputState.shapeStick(rawStick)
+            if v.length > 0 { used = true }
             if pad.dpad.left.isPressed { v.x = -1; used = true }
             if pad.dpad.right.isPressed { v.x = 1; used = true }
             if pad.dpad.up.isPressed { v.y = 1; used = true }

@@ -508,7 +508,8 @@ final class GameScene {
         }
         frame.world = world.items
         frame.hud = hud.items
-        frame.composite.a = SIMD4(Float(displayMode.rawValue), displayMode == .crt ? 1.0 : 0.85, Float(time), fade)
+        let bloomAmt: Float = displayMode == .micro ? 0.0 : (displayMode == .crt ? 0.25 : 0.85)
+        frame.composite.a = SIMD4(Float(displayMode.rawValue), bloomAmt, Float(time), fade)
         frame.composite.flash = effects.screenFlash
     }
 
@@ -517,8 +518,9 @@ final class GameScene {
         var u = TerrainUniforms()
         u.cam = SIMD4(c.x, c.y, viewW, viewH)
         u.params = SIMD4(Float(time), 1.0, viewH / max(1, pixelHeight), 3.7)
+        let isRetro: Float = displayMode == .modern ? 0 : 1
         u.level = SIMD4(Float(course.sdfWidth) * Float(Course.sdfResolution), Float(Course.sdfY1 - Course.sdfY0),
-                        Float(Course.sdfY0), 0)
+                        Float(Course.sdfY0), isRetro)
         u.rockA = pal.rockA; u.rockB = pal.rockB; u.rockC = pal.rockC; u.edge = pal.edge
         u.skyTop = pal.skyTop; u.skyBottom = pal.skyBottom; u.cave = pal.cave; u.planet = pal.moon
 
@@ -557,48 +559,56 @@ final class GameScene {
     // MARK: World drawing
 
     private func drawRocket(at p: SIMD2<Float>, flying: Bool, into b: inout SpriteBatch) {
-        b.sprite("rocket", x: p.x, y: p.y + 17.5, w: 14, h: 35)
+        let retro = displayMode != .modern
+        b.sprite(retro ? "retroRocket" : "rocket", x: p.x, y: p.y + 17.5, w: 14, h: 35)
         if flying {
             let flick = 0.8 + 0.2 * sinf(Float(time) * 70 + p.x)
-            b.segment("bolt", from: p + SIMD2(0, 1), to: p + SIMD2(0, -16 * flick), thickness: 8, color: glow(color(1, 0.75, 0.35), 2.6))
-            b.segment("bolt", from: p + SIMD2(0, 1), to: p + SIMD2(0, -8), thickness: 4, color: glow(color(1, 1, 0.9), 2.5))
+            b.segment("bolt", from: p + SIMD2(0, 1), to: p + SIMD2(0, -16 * flick), thickness: retro ? 4 : 8,
+                      color: glow(color(1, 0.75, 0.35), retro ? 1.0 : 2.6))
+            b.segment("bolt", from: p + SIMD2(0, 1), to: p + SIMD2(0, -8), thickness: retro ? 2 : 4,
+                      color: glow(color(1, 1, 0.9), retro ? 1.0 : 2.5))
         }
     }
 
     private func drawBeacon(at base: SIMD2<Float>, into b: inout SpriteBatch) {
-        b.sprite("beacon", x: base.x, y: base.y + 20, w: 30, h: 40)
+        let retro = displayMode != .modern
+        b.sprite(retro ? "retroBeacon" : "beacon", x: base.x, y: base.y + 20, w: 30, h: 40)
         let spin = cosf(Float(time) * 2.2 + base.x * 0.01)
-        b.sprite("dish", x: base.x + 2 * spin, y: base.y + 34, w: 18 * max(0.15, abs(spin)) * (spin < 0 ? -1 : 1), h: 18)
-        let blink: Float = Int(time * 2 + Double(base.x) * 0.01) % 2 == 0 ? 2.5 : 0.3
-        b.sprite("dot", x: base.x, y: base.y + 38, w: 9, h: 9, color: glow(color(1, 0.2, 0.15), blink))
+        b.sprite(retro ? "retroDish" : "dish", x: base.x + 2 * spin, y: base.y + 34, w: 18 * max(0.15, abs(spin)) * (spin < 0 ? -1 : 1), h: 18)
+        let blink: Float = Int(time * 2 + Double(base.x) * 0.01) % 2 == 0 ? (retro ? 1.0 : 2.5) : 0.3
+        b.sprite("dot", x: base.x, y: base.y + 38, w: retro ? 6 : 9, h: retro ? 6 : 9, color: glow(color(1, 0.2, 0.15), blink))
     }
 
     private func drawStaticObjects(into b: inout SpriteBatch, minX: Double, maxX: Double) {
+        let retro = displayMode != .modern
         for s in course.spawns where s.position.x > minX && s.position.x < maxX {
             let p = v2(s.position)
             switch s.kind {
             case .rocket:
-                b.sprite("pad", x: p.x, y: p.y + 6.5, w: 40, h: 13)
+                b.sprite(retro ? "retroPad" : "pad", x: p.x, y: p.y + 6.5, w: 40, h: 13)
                 drawRocket(at: p + SIMD2(0, 4), flying: false, into: &b)
-            case .fuel: b.sprite("depot", x: p.x, y: p.y + 15, w: 60, h: 30)
+            case .fuel: b.sprite(retro ? "retroDepot" : "depot", x: p.x, y: p.y + 15, w: 60, h: 30)
             case .beacon: drawBeacon(at: p, into: &b)
             case .core:
-                b.sprite("core", x: p.x, y: p.y + 64, w: 160, h: 128)
-                b.sprite("coreGlow", x: p.x, y: p.y + 64, w: 160, h: 128, color: glow(color(1, 0.3, 0.2), 1.6))
+                b.sprite(retro ? "retroCore" : "core", x: p.x, y: p.y + 64, w: 160, h: 128)
+                if !retro {
+                    b.sprite("coreGlow", x: p.x, y: p.y + 64, w: 160, h: 128, color: glow(color(1, 0.3, 0.2), 1.6))
+                }
             }
         }
     }
 
     private func drawWorld(_ g: Game, into b: inout SpriteBatch) {
         let t = Float(time)
+        let retro = displayMode != .modern
         let minX = g.scrollX - g.viewHalfWidth - 100, maxX = g.scrollX + g.viewHalfWidth + 100
 
         // Launch pads (stay after the rocket leaves)
         for r in g.rockets where r.base.x > minX && r.base.x < maxX {
-            b.sprite("pad", x: Float(r.base.x), y: Float(r.base.y) + 6.5, w: 40, h: 13)
+            b.sprite(retro ? "retroPad" : "pad", x: Float(r.base.x), y: Float(r.base.y) + 6.5, w: 40, h: 13)
         }
         for d in g.depots where d.alive && d.base.x > minX && d.base.x < maxX {
-            b.sprite("depot", x: Float(d.base.x), y: Float(d.base.y) + 15, w: 60, h: 30)
+            b.sprite(retro ? "retroDepot" : "depot", x: Float(d.base.x), y: Float(d.base.y) + 15, w: 60, h: 30)
         }
         for be in g.beacons where be.alive && be.base.x > minX && be.base.x < maxX {
             drawBeacon(at: v2(be.base), into: &b)
@@ -606,13 +616,15 @@ final class GameScene {
         if let c = g.core {
             let p = v2(c.base)
             if c.alive {
-                b.sprite("core", x: p.x, y: p.y + 64, w: 160, h: 128)
-                let pulse = 0.75 + 0.25 * sinf(t * 4)
-                b.sprite("coreGlow", x: p.x, y: p.y + 64, w: 160, h: 128,
-                         color: glow(color(1, 0.3, 0.2), (1.6 + Float(c.hitFlash) * 10) * pulse))
-                b.sprite("dot", x: p.x, y: p.y + 64, w: 120, h: 120, color: glow(color(1, 0.25, 0.15), 0.3 * pulse))
+                b.sprite(retro ? "retroCore" : "core", x: p.x, y: p.y + 64, w: 160, h: 128)
+                if !retro {
+                    let pulse = 0.75 + 0.25 * sinf(t * 4)
+                    b.sprite("coreGlow", x: p.x, y: p.y + 64, w: 160, h: 128,
+                             color: glow(color(1, 0.3, 0.2), (1.6 + Float(c.hitFlash) * 10) * pulse))
+                    b.sprite("dot", x: p.x, y: p.y + 64, w: 120, h: 120, color: glow(color(1, 0.25, 0.15), 0.3 * pulse))
+                }
             } else {
-                b.sprite("coreRuin", x: p.x, y: p.y + 64, w: 160, h: 128)
+                b.sprite(retro ? "retroCoreRuin" : "coreRuin", x: p.x, y: p.y + 64, w: 160, h: 128)
             }
         }
         for r in g.rockets where r.alive && r.position.x > minX && r.position.x < maxX {
@@ -620,21 +632,25 @@ final class GameScene {
         }
         for d in g.drones where d.alive {
             let p = v2(d.position)
-            let tilt = sinf(Float(d.phase)) * 0.15
-            b.sprite("drone", x: p.x, y: p.y, w: 34, h: 25.5, rotation: tilt)
-            b.sprite("droneEye", x: p.x, y: p.y, w: 34, h: 25.5, rotation: tilt,
-                     color: glow(color(1, 0.15, 0.3), 1.8 + 0.6 * sinf(t * 10 + p.x)))
-            // Rotor blur
-            for dy: Float in [-9.5, 9.5] {
-                b.segment("beam", from: p + SIMD2(-12, dy), to: p + SIMD2(12, dy), thickness: 3,
-                          color: glow(color(0.8, 0.85, 0.9), 0.35 + 0.2 * sinf(t * 50)))
+            let tilt = retro ? 0 : sinf(Float(d.phase)) * 0.15
+            b.sprite(retro ? "retroDrone" : "drone", x: p.x, y: p.y, w: 34, h: 25.5, rotation: tilt)
+            if !retro {
+                b.sprite("droneEye", x: p.x, y: p.y, w: 34, h: 25.5, rotation: tilt,
+                         color: glow(color(1, 0.15, 0.3), 1.8 + 0.6 * sinf(t * 10 + p.x)))
+                // Rotor blur
+                for dy: Float in [-9.5, 9.5] {
+                    b.segment("beam", from: p + SIMD2(-12, dy), to: p + SIMD2(12, dy), thickness: 3,
+                              color: glow(color(0.8, 0.85, 0.9), 0.35 + 0.2 * sinf(t * 50)))
+                }
             }
         }
         for m in g.meteors {
             let p = v2(m.position)
             let s = Float(m.radius) * 2.3
-            b.sprite("dot", x: p.x + Float(m.radius) * 0.4, y: p.y, w: s * 2.2, h: s * 1.6, color: glow(color(1, 0.45, 0.1), 0.6))
-            b.sprite("meteor", x: p.x, y: p.y, w: s, h: s, rotation: Float(m.angle))
+            if !retro {
+                b.sprite("dot", x: p.x + Float(m.radius) * 0.4, y: p.y, w: s * 2.2, h: s * 1.6, color: glow(color(1, 0.45, 0.1), 0.6))
+            }
+            b.sprite(retro ? "retroMeteor" : "meteor", x: p.x, y: p.y, w: s, h: s, rotation: retro ? 0 : Float(m.angle))
         }
 
         // Ship
@@ -646,26 +662,31 @@ final class GameScene {
             let flick = 0.85 + 0.15 * sinf(t * 60)
             let boost = Float(max(0.4, min(1.2, 0.6 + (s.velocity.x - g.scrollSpeed) / 300)))
             if g.fuel > 0 {
-                b.segment("bolt", from: engine, to: engine - SIMD2(22 * boost * flick, 0), thickness: 9,
-                          color: glow(color(0.6, 0.85, 1), 2.4))
-                b.segment("bolt", from: engine, to: engine - SIMD2(11 * boost, 0), thickness: 4, color: glow(color(1, 1, 1), 2.4))
+                b.segment("bolt", from: engine, to: engine - SIMD2(22 * boost * flick, 0), thickness: retro ? 5 : 9,
+                          color: glow(color(0.6, 0.85, 1), retro ? 1.0 : 2.4))
+                b.segment("bolt", from: engine, to: engine - SIMD2(11 * boost, 0), thickness: retro ? 2.5 : 4,
+                          color: glow(color(1, 1, 1), retro ? 1.0 : 2.4))
             }
-            b.sprite("ship", x: p.x, y: p.y, w: 46, h: 23, rotation: rot)
-            b.sprite("shipLights", x: p.x, y: p.y, w: 46, h: 23, rotation: rot, color: glow(color(0.5, 0.85, 1), 1.3))
-            let blink = Int(time * 1.6) % 2 == 0
-            b.sprite("dot", x: p.x - 17, y: p.y + 10, w: blink ? 8 : 4, h: blink ? 8 : 4, color: glow(color(1, 0.15, 0.1), blink ? 2.5 : 0.6))
+            b.sprite(retro ? "retroShip" : "ship", x: p.x, y: p.y, w: 46, h: 23, rotation: rot)
+            if !retro {
+                b.sprite("shipLights", x: p.x, y: p.y, w: 46, h: 23, rotation: rot, color: glow(color(0.5, 0.85, 1), 1.3))
+                let blink = Int(time * 1.6) % 2 == 0
+                b.sprite("dot", x: p.x - 17, y: p.y + 10, w: blink ? 8 : 4, h: blink ? 8 : 4, color: glow(color(1, 0.15, 0.1), blink ? 2.5 : 0.6))
+            }
         }
 
         // Weapons
         for l in g.lasers {
             let p = v2(l.position)
-            b.segment("bolt", from: p - SIMD2(30, 0), to: p, thickness: 5, color: glow(color(0.55, 0.95, 1), 3.2))
-            b.sprite("dot", x: p.x, y: p.y, w: 12, h: 12, color: glow(color(0.6, 0.95, 1), 0.7))
+            b.segment("bolt", from: p - SIMD2(30, 0), to: p, thickness: retro ? 3 : 5, color: glow(color(0.55, 0.95, 1), retro ? 1.2 : 3.2))
+            if !retro {
+                b.sprite("dot", x: p.x, y: p.y, w: 12, h: 12, color: glow(color(0.6, 0.95, 1), 0.7))
+            }
         }
         for bomb in g.bombs {
             let p = v2(bomb.position)
             let ang = atan2f(Float(bomb.velocity.y), Float(bomb.velocity.x))
-            b.sprite("bomb", x: p.x, y: p.y, w: 14, h: 7, rotation: ang)
+            b.sprite(retro ? "retroBomb" : "bomb", x: p.x, y: p.y, w: 14, h: 7, rotation: ang)
         }
     }
 
@@ -707,9 +728,10 @@ final class GameScene {
         h.text("SECTOR \(g.sectorIndex + 1)  ·  MISSION \(g.missions + 1)", x: W / 2, y: barY - 18 * s, size: 12 * s, style: .body,
                align: .center, color: label, tracking: 2 * s)
 
+        let shipHudName = displayMode == .modern ? "ship" : "retroShip"
         h.text("SHIPS", x: W - 28 * s, y: top - 8 * s, size: 13 * s, style: .body, align: .right, color: label, tracking: 2 * s)
         for i in 0..<min(g.lives, 8) {
-            h.sprite("ship", x: W - 50 * s - Float(i) * 44 * s, y: top - 26 * s, w: 38 * s, h: 19 * s)
+            h.sprite(shipHudName, x: W - 50 * s - Float(i) * 44 * s, y: top - 26 * s, w: 38 * s, h: 19 * s)
         }
 
         // Fuel
@@ -794,12 +816,16 @@ final class GameScene {
                align: .center, color: color(0.95, 0.82, 0.7), tracking: 5 * s)
 
         // A strike craft making a pass over the logo
+        let retro = displayMode != .modern
         let span = W + 200 * s
         let px = fmodf(t * 160 * s, span) - 100 * s
         let py = ly + logoH * 0.66 + sinf(t * 1.5) * 8 * s
-        h.segment("bolt", from: SIMD2(px - 30 * s, py), to: SIMD2(px - 70 * s, py), thickness: 10 * s, color: glow(color(0.6, 0.85, 1), 2))
-        h.sprite("ship", x: px, y: py, w: 72 * s, h: 36 * s, rotation: sinf(t * 1.5) * 0.05)
-        h.sprite("shipLights", x: px, y: py, w: 72 * s, h: 36 * s, rotation: sinf(t * 1.5) * 0.05, color: glow(color(0.5, 0.85, 1), 1.2))
+        h.segment("bolt", from: SIMD2(px - 30 * s, py), to: SIMD2(px - 70 * s, py), thickness: 10 * s,
+                  color: glow(color(0.6, 0.85, 1), retro ? 1.0 : 2))
+        h.sprite(retro ? "retroShip" : "ship", x: px, y: py, w: 72 * s, h: 36 * s, rotation: sinf(t * 1.5) * 0.05)
+        if !retro {
+            h.sprite("shipLights", x: px, y: py, w: 72 * s, h: 36 * s, rotation: sinf(t * 1.5) * 0.05, color: glow(color(0.5, 0.85, 1), 1.2))
+        }
 
         drawMenuItems(titleItems(), into: &h, W: W, topY: H * 0.44, s: s)
 
@@ -832,7 +858,7 @@ final class GameScene {
         }
         h.text("M  mute    G  display mode    F  full screen    Esc  pause", x: W / 2, y: 22 * s, size: 14 * s, style: .body,
                align: .center, color: color(0.5, 0.52, 0.62), tracking: 1 * s)
-        h.text("v1.1", x: W - 20 * s, y: 22 * s, size: 13 * s, style: .mono, align: .right, color: color(0.4, 0.4, 0.5))
+        h.text("v1.2", x: W - 20 * s, y: 22 * s, size: 13 * s, style: .mono, align: .right, color: color(0.4, 0.4, 0.5))
     }
 
     private func drawControls(into h: inout SpriteBatch, W: Float, y: Float, s: Float) {
