@@ -861,8 +861,13 @@ final class GameScene {
         let logoW = min(W * 0.62, 620 * s), logoH = logoW * 260 / 1100
         let ly = H * 0.68
         if !isRetro { h.sprite("dot", x: W / 2, y: ly, w: logoW * 1.4, h: logoH * 1.6, color: glow(color(1, 0.45, 0.15), 0.2)) }
-        h.sprite("logo", x: W / 2, y: ly, w: logoW, h: logoH)
-        h.text("LOW-LEVEL STRIKE  ·  SIX SECTORS  ·  ONE TARGET", x: W / 2, y: ly - logoH * 0.62, size: 17 * s, style: .body,
+        if isRetro {
+            let y = BBCTitle.yellow, r = BBCTitle.red
+            BBCTitle.draw("ROCKET RAID", into: &h, cx: W / 2, cy: ly, width: logoW, maxPixel: 13 * s, rows: [y, y, y, y, r, r, r, r])
+        } else {
+            h.sprite("logo", x: W / 2, y: ly, w: logoW, h: logoH)
+        }
+        h.text("LOW-LEVEL STRIKE  ·  SIX SECTORS  ·  ONE TARGET", x: W / 2, y: ly - logoH * 0.62, size: 17 * s, style: isRetro ? .mono : .body,
                align: .center, color: color(0.95, 0.82, 0.7), tracking: 5 * s)
 
         // A strike craft making a pass over the logo
@@ -877,7 +882,7 @@ final class GameScene {
         }
 
         let blink: Float = Int(time * 2) % 2 == 0 ? 1 : 0.55
-        h.glowText("PRESS SPACE OR F1 TO PLAY", x: W / 2, y: H * 0.31, size: 25 * s, style: .display, color: gold * blink,
+        h.glowText("PRESS SPACE OR F1 TO PLAY", x: W / 2, y: H * 0.31, size: 25 * s, style: isRetro ? .mono : .display, color: gold * blink,
                    glowStrength: isRetro ? 0 : 0.3, tracking: 3 * s)
         for (i, e) in scores.entries.prefix(3).enumerated() {
             let y = H * 0.23 - Float(i) * 26 * s
@@ -886,7 +891,7 @@ final class GameScene {
             h.text(e.initials, x: W / 2 - 70 * s, y: y, size: 18 * s, style: .mono, color: c)
             h.text("\(e.score)", x: W / 2 + 110 * s, y: y, size: 18 * s, style: .mono, align: .right, color: c)
         }
-        h.text("F5 HIGH SCORES   ·   F6 CONTROLS   ·   F7 BRIEFING", x: W / 2, y: H * 0.07, size: 14 * s, style: .body, align: .center,
+        h.text("F5 HIGH SCORES   ·   F6 CONTROLS   ·   F7 BRIEFING", x: W / 2, y: H * 0.07, size: 14 * s, style: isRetro ? .mono : .body, align: .center,
                color: grey, tracking: 1 * s)
     }
 
