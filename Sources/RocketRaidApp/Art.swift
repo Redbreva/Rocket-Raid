@@ -562,17 +562,6 @@ enum Art {
         let line = CTLineCreateWithAttributedString(attr)
         let w = CTLineGetTypographicBounds(line, nil, nil, nil)
         let origin = CGPoint(x: (1100 - CGFloat(w)) / 2 + 5, y: 80)
-        // Speed streaks behind the letters
-        for k in 0..<6 {
-            let y = 100 + CGFloat(k) * 18
-            let len = 260 + CGFloat(k % 3) * 120
-            let g = CGGradient(colorsSpace: CGColorSpace(name: CGColorSpace.sRGB),
-                               colors: [rgb(1, 0.5, 0.15, 0), rgb(1, 0.55, 0.2, 0.55)] as CFArray, locations: nil)!
-            ctx.saveGState()
-            ctx.clip(to: CGRect(x: 0, y: y, width: len, height: 6))
-            ctx.drawLinearGradient(g, start: CGPoint(x: 0, y: 0), end: CGPoint(x: len, y: 0), options: [])
-            ctx.restoreGState()
-        }
         ctx.saveGState()
         ctx.textMatrix = .identity
         ctx.setLineJoin(.round)
