@@ -10,6 +10,9 @@ let package = Package(
         .library(name: "RocketRaidCore", targets: ["RocketRaidCore"]),
         .executable(name: "RocketRaidApp", targets: ["RocketRaidApp"])
     ],
+    dependencies: [
+        .package(url: "https://github.com/Redbreva/BBCGameKit.git", from: "1.0.1")
+    ],
     targets: [
         .target(
             name: "RocketRaidCore",
@@ -17,7 +20,11 @@ let package = Package(
         ),
         .executableTarget(
             name: "RocketRaidApp",
-            dependencies: ["RocketRaidCore"],
+            dependencies: [
+                "RocketRaidCore",
+                .product(name: "BBCController", package: "BBCGameKit"),
+                .product(name: "BBCFrame", package: "BBCGameKit")
+            ],
             path: "Sources/RocketRaidApp",
             linkerSettings: [
                 .linkedFramework("AppKit"),
