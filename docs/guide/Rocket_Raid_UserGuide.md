@@ -1,6 +1,6 @@
 ---
 title: Rocket Raid
-subtitle: macOS Native Edition — Version 1.3
+subtitle: macOS Native Edition — Version 1.4
 cover: ../05_sector_5.png
 cover_alt: Rocket Raid Metropolis sector in Hi-Res
 palette: 3F4A00 7A8F00 F2F6D9
@@ -66,6 +66,8 @@ The game fills a fixed **4:3 picture (1024 × 768)** above a strip of twelve red
 | F10 | **FULLSCRN:** toggle full screen (also **F** or **⌃⌘F**) |
 | F11 | **END GAME / TITLE:** end the current run and return to the title screen |
 | F12 | **HI-RES:** switch live between **2027 Hi-Res** and **1982 BBC Micro** modes (also **G**) |
+
+\pagebreak
 
 # Controls & Game Controllers
 

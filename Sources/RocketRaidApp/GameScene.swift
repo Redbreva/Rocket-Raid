@@ -308,7 +308,8 @@ final class GameScene {
         audio.thrustLevel = 0
         audio.alarmOn = false
         let m = input.menu()
-        if m.pause || m.back { resume() }
+        // The drop-out screen offers Space for the keys
+        if m.pause || m.back || (controllerSession.pauseBanner == .disconnected && m.confirm) { resume() }
     }
 
     private func beginInitials() {
