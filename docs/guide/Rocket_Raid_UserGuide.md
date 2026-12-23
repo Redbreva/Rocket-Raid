@@ -1,6 +1,6 @@
 ---
 title: Rocket Raid
-subtitle: macOS Native Edition — Version 1.4
+subtitle: macOS Native Edition — Version 1.5
 cover: ../05_sector_5.png
 cover_alt: Rocket Raid Metropolis sector in Hi-Res
 palette: 3F4A00 7A8F00 F2F6D9
@@ -83,7 +83,7 @@ The keyboard always works. On the title screen or while paused, press **F8** to 
 
 # Display, Audio & Saves
 
-- **Display Modes:** Press **F12** (or **⌘G**) at any time to switch between **Hi-Res** (distance-field strata terrain, cratered regolith, lit towers, dynamic exhaust/blast lights, HDR bloom) and **BBC Micro** (authentic 1982 8-bit pixel sprites and crisp retro geometry).
+- **Display Modes:** Press **F12** (or **⌘G**) at any time to switch between **Hi-Res** (distance-field strata terrain, cratered regolith, lit towers, dynamic exhaust/blast lights, HDR bloom) and **BBC Micro** (authentic 1982 8-bit pixel sprites and crisp retro geometry). The first time you play, the game starts in the BBC Micro picture; after that it starts in whichever you used last.
 - **Audio:** Warm real-time stereo synthesis (triangle, sine, warm-saw, and LFSR noise through reverb) with an F-Mixolydian synth-rock title theme, whistling bombs, and low-fuel warnings.
 - **High Scores:** Top 8 pilots with initials are saved automatically to `~/Library/Application Support/Rocket Raid/highscores.json`.
 

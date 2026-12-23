@@ -1,4 +1,4 @@
-# Rocket Raid — v1.4
+# Rocket Raid — v1.5
 
 A native macOS remake of the Acornsoft BBC Micro classic **Rocket Raid** (itself inspired by the arcade classic *Scramble*), built to current standards: Retina Metal rendering with HDR bloom, dynamic lighting, procedural terrain and cities, particle effects, haptics, and full controller support.
 
@@ -19,20 +19,27 @@ Bomb or shoot fuel depots to keep your tanks topped up, and destroy the command 
 
 | Release | What | Files |
 |---|---|---|
-| **v1.4** | Controller pause and low-battery warning (this code) | `Rocket-Raid-v1.4-macOS-arm64.dmg`, `Rocket-Raid-v1.4-macOS-arm64.zip` |
+| **v1.5** | Remembered display (this code) | `Rocket-Raid-v1.5-macOS-arm64.dmg`, `Rocket-Raid-v1.5-macOS-arm64.zip` |
+| **v1.4** | Controller pause and low-battery warning | `Rocket-Raid-v1.4-macOS-arm64.dmg`, `Rocket-Raid-v1.4-macOS-arm64.zip` |
 | **v1.3** | The BBC frame and function-key strip | `Rocket-Raid-v1.3-macOS-arm64.dmg`, `Rocket-Raid-v1.3-macOS-arm64.zip` |
 | **v1.2** | Earlier release (BBC Micro art, Arcade CRT) | `Rocket-Raid-v1.2-macOS-arm64.dmg`, `Rocket-Raid-v1.2-macOS-arm64.zip` |
 | **v1.1** | Renamed to Rocket Raid | `Rocket-Raid-v1.1-macOS-arm64.dmg`, `Rocket-Raid-v1.1-macOS-arm64.zip` |
 | **v1.0** | First release, as Sortie | `Sortie-v1.0-macOS-arm64.dmg`, `Sortie-v1.0-macOS-arm64.zip` |
 
-1. Download `Rocket-Raid-v1.4-macOS-arm64.dmg` (or the `.zip`) from the
+1. Download `Rocket-Raid-v1.5-macOS-arm64.dmg` (or the `.zip`) from the
    [Releases](https://github.com/Redbreva/Rocket-Raid/releases) page. It needs a Mac with Apple silicon and macOS 14 or later.
 2. Open the disk image and drag **Rocket Raid** into **Applications**.
 3. The app is ad-hoc signed, not notarised, so macOS blocks it the first time. Try to open it once, then go to
    **System Settings → Privacy & Security** and click **Open Anyway**. Or run
    `xattr -dr com.apple.quarantine "/Applications/Rocket Raid.app"` in Terminal.
 
-## What's New in v1.4
+## What's New in v1.5
+
+- **The game remembers your display**: it now starts in the BBC Micro picture the first time (it always started in Hi-Res), then in whichever you last chose with `F12`.
+
+The game is unchanged.
+
+## What Was New in v1.4
 
 - **Losing the controller pauses the game**, and the pause screen says when it has reconnected. `Space` or `F1` carries on with the keyboard.
 - **Low-battery warning** for the controller.
@@ -145,7 +152,7 @@ Render the screenshot set without opening a window:
 Make release packages (DMG, zip, checksums in `~/Developer/Builds/Rocket-Raid/dist/`):
 
 ```zsh
-./package_release.sh 1.4
+./package_release.sh 1.5
 ```
 
 ## Project Structure
@@ -163,6 +170,7 @@ Make release packages (DMG, zip, checksums in `~/Developer/Builds/Rocket-Raid/di
 
 ## History
 
+- **v1.5** — The game starts in the BBC Micro picture the first time and remembers the display last chosen with `F12`.
 - **v1.4** — The game pauses when the controller disconnects, a low-battery warning, and a clearer pause screen.
 - **v1.3** — The BBC frame: a 4:3 picture over a strip of twelve BBC function keys, a score line along the top, a new title page with High Scores / Controls / Briefing pages, a plain pause screen, and `F8` to choose keys, mouse or joystick. Arcade CRT removed (`F12` toggles Hi-Res / BBC Micro); solid page backgrounds; refreshed User Guide and screenshots.
 - **v1.2** — Authentic 1982 BBC Micro 8-bit pixel-art sprites and rebuilt Arcade CRT mode; warm F-Mixolydian synth-rock chip music and softened SFX; progressive non-linear joystick curve with finer vertical control; redesigned volcanic-cavern app icon; refreshed User Guide and screenshots.
