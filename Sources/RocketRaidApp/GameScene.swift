@@ -150,6 +150,7 @@ final class GameScene {
 
     func startGame(at sector: Int = 0) {
         controllerSession.clearPauseBanner()
+        input.dropStartKeys()
         let g = Game(seed: UInt64(Date().timeIntervalSince1970), course: course, startSector: sector)
         g.viewHalfWidth = viewHalfWidth
         game = g

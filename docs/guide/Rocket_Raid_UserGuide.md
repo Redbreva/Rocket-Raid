@@ -1,6 +1,6 @@
 ---
 title: Rocket Raid
-subtitle: macOS Native Edition — Version 1.5
+subtitle: macOS Native Edition — Version 1.6
 cover: ../05_sector_5.png
 cover_alt: Rocket Raid Metropolis sector in Hi-Res
 palette: 3F4A00 7A8F00 F2F6D9
