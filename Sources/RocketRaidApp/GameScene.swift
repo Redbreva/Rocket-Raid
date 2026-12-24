@@ -893,12 +893,17 @@ final class GameScene {
         if !isRetro { h.sprite("dot", x: W / 2, y: ly, w: logoW * 1.4, h: logoH * 1.6, color: glow(color(1, 0.45, 0.15), 0.2)) }
         if isRetro {
             let y = BBCTitle.yellow, r = BBCTitle.red
+            // The block letters on their own black, so the stars don't show between them.
+            TitlePanel.bbcTitle("ROCKET RAID", into: &h, cx: W / 2, cy: ly, width: logoW, maxPixel: 13 * s, scale: s)
             BBCTitle.draw("ROCKET RAID", into: &h, cx: W / 2, cy: ly, width: logoW, maxPixel: 13 * s, rows: [y, y, y, y, r, r, r, r])
         } else {
             h.sprite("logo", x: W / 2, y: ly, w: logoW, h: logoH)
         }
-        h.text("LOW-LEVEL STRIKE  ·  SIX SECTORS  ·  ONE TARGET", x: W / 2, y: ly - logoH * 0.62, size: 17 * s, style: isRetro ? .mono : .body,
-               align: .center, color: color(0.95, 0.82, 0.7), tracking: 5 * s)
+        // Each line of text on its own translucent black, so the ground and targets don't run through it.
+        let textStyle: FontStyle = isRetro ? .mono : .body
+        let tag = "LOW-LEVEL STRIKE  ·  SIX SECTORS  ·  ONE TARGET", tagY = ly - logoH * 0.62
+        TitlePanel.line(into: &h, cx: W / 2, y: tagY, width: h.textWidth(tag, size: 17 * s, style: textStyle, tracking: 5 * s), size: 17 * s, scale: s, style: panel)
+        h.text(tag, x: W / 2, y: tagY, size: 17 * s, style: textStyle, align: .center, color: color(0.95, 0.82, 0.7), tracking: 5 * s)
 
         // A strike craft making a pass over the logo
         let span = W + 200 * s
@@ -912,8 +917,12 @@ final class GameScene {
         }
 
         let blink: Float = Int(time * 2) % 2 == 0 ? 1 : 0.55
-        h.glowText("PRESS SPACE OR F1 TO PLAY", x: W / 2, y: H * 0.31, size: 25 * s, style: isRetro ? .mono : .display, color: gold * blink,
+        let press = "PRESS SPACE OR F1 TO PLAY", pressStyle: FontStyle = isRetro ? .mono : .display
+        TitlePanel.line(into: &h, cx: W / 2, y: H * 0.31, width: h.textWidth(press, size: 25 * s, style: pressStyle, tracking: 3 * s), size: 25 * s, scale: s, style: panel)
+        h.glowText(press, x: W / 2, y: H * 0.31, size: 25 * s, style: pressStyle, color: gold * blink,
                    glowStrength: isRetro ? 0 : 0.3, tracking: 3 * s)
+        let shown = min(scores.entries.count, 3)
+        if shown > 0 { TitlePanel.rows(into: &h, cx: W / 2, first: H * 0.23, last: H * 0.23 - Float(shown - 1) * 26 * s, width: 268 * s, scale: s, style: panel) }
         for (i, e) in scores.entries.prefix(3).enumerated() {
             let y = H * 0.23 - Float(i) * 26 * s
             let c = lastPlacedRank == i ? gold : ink
@@ -921,9 +930,15 @@ final class GameScene {
             h.text(e.initials, x: W / 2 - 70 * s, y: y, size: 18 * s, style: .mono, color: c)
             h.text("\(e.score)", x: W / 2 + 110 * s, y: y, size: 18 * s, style: .mono, align: .right, color: c)
         }
-        h.text("F5 HIGH SCORES   ·   F6 CONTROLS   ·   F7 BRIEFING", x: W / 2, y: H * 0.07, size: 14 * s, style: isRetro ? .mono : .body, align: .center,
+        let hint = "F5 HIGH SCORES   ·   F6 CONTROLS   ·   F7 BRIEFING"
+        TitlePanel.line(into: &h, cx: W / 2, y: H * 0.07, width: h.textWidth(hint, size: 14 * s, style: textStyle, tracking: 1 * s), size: 14 * s, scale: s, style: panel)
+        h.text(hint, x: W / 2, y: H * 0.07, size: 14 * s, style: textStyle, align: .center,
                color: grey, tracking: 1 * s)
     }
+
+    /// Behind title text: 70% black in Hi-Res; solid black in the BBC Micro picture, whose field is already
+    /// black, so the ground and stars stop cleanly at the panel's edge.
+    private var panel: TitlePanel.Style { .standard(bbc: isRetro) }
 
     private func pageHeading(_ title: String, into h: inout SpriteBatch, W: Float, H: Float) {
         let s = H / 768
