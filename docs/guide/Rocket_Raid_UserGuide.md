@@ -1,6 +1,6 @@
 ---
 title: Rocket Raid
-subtitle: macOS Native Edition — Version 1.6
+subtitle: macOS Native Edition — Version 1.7
 cover: ../05_sector_5.png
 cover_alt: Rocket Raid Metropolis sector in Hi-Res
 palette: 3F4A00 7A8F00 F2F6D9
@@ -75,7 +75,7 @@ The keyboard always works. On the title screen or while paused, press **F8** to 
 
 | Action | Keyboard | Mouse / Trackpad (F8 MOUSE) | DualSense / Xbox (F8 JOYSTICK) |
 |---|---|---|---|
-| Start | Space, Return, or F1 | — | ✕ / A |
+| Start | Space, Return, or F1 | Click the picture | ✕ / A |
 | Fly | ← → ↑ ↓ or W A S D | Ship follows the pointer | Left stick or D-pad |
 | Fire laser | Space, Return, J, or Ctrl | Click and hold | R2, ✕, or R1 / RT, A, or RB |
 | Drop bomb | Shift, Z, X, B, or K | Right-click / Force Click | L2, □, L1, or ○ / LT, X, LB, or B |
