@@ -166,10 +166,16 @@ Make release packages (DMG, zip, checksums in `~/Developer/Builds/Rocket-Raid/di
 ./package_release.sh 1.7
 ```
 
+### In a browser
+
+`Web` builds the same game for a web browser, from the same source: see [Web/README.md](Web/README.md). It is not part of the
+Mac downloads, and the Mac app doesn't need it.
+
 ## Project Structure
 
 | Path | What |
 |---|---|
+| `Web/` | The browser version: its own shaders and settings; the rest is shared, in BBCGameKit |
 | `Sources/RocketRaidCore/Course.swift` | Seeded sector generation (terrain, ceilings, city blocks, fortress), distance field |
 | `Sources/RocketRaidCore/Game.swift` | Ship, weapons, enemies, fuel, scoring and sector flow |
 | `Sources/RocketRaidApp/Renderer.swift`, `Shaders.swift` | Metal pipeline and shaders |
