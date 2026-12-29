@@ -1,6 +1,6 @@
 ---
 title: Rocket Raid
-subtitle: macOS Native Edition — Version 1.7
+subtitle: macOS Native Edition — Version 1.8
 cover: ../05_sector_5.png
 cover_alt: Rocket Raid Metropolis sector in Hi-Res
 palette: 3F4A00 7A8F00 F2F6D9
@@ -71,7 +71,7 @@ The game fills a fixed **4:3 picture (1024 × 768)** above a strip of twelve red
 
 # Controls & Game Controllers
 
-The keyboard always works. On the title screen or while paused, press **F8** to choose **KEYS**, **MOUSE**, or **JOYSTICK** (DualSense / Xbox). Thumbsticks use a progressive response curve for gentle vertical control near centre. On DualSense, **R2** features a trigger break and the light bar shifts with remaining fuel. If a controller disconnects or runs flat mid-game, **Rocket Raid pauses automatically** — reconnect to resume on controller, or keep playing on keyboard. A non-blocking low-battery banner appears at **20% or below**. You can also pause or end a game from the **Game** menu in the macOS menu bar.
+The keyboard always works. On the title screen or while paused, press **F8** to choose **KEYS**, **MOUSE**, or **JOYSTICK** (DualSense / Xbox). With **JOYSTICK**, a controller that can rumble does so faintly with the engine, and harder for shots and explosions. Thumbsticks use a progressive response curve for gentle vertical control near centre. On DualSense, **R2** features a trigger break and the light bar shifts with remaining fuel. If a controller disconnects or runs flat mid-game, **Rocket Raid pauses automatically** — reconnect to resume on controller, or keep playing on keyboard. A non-blocking low-battery banner appears at **20% or below**. You can also pause or end a game from the **Game** menu in the macOS menu bar.
 
 | Action | Keyboard | Mouse / Trackpad (F8 MOUSE) | DualSense / Xbox (F8 JOYSTICK) |
 |---|---|---|---|

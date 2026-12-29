@@ -4,6 +4,8 @@ export default {
   stepRight: 60, mouseRight: 100, stickRight: 60,
   // How far down the pointer is while the ship follows it: clear of the hills.
   mouseY: 300,
+  // The engine is felt all the time.
+  hums: { on: '' },
   // The command core, to shoot at.
   beforeFiring: 'webGame.game.test_set(1, 0)',
   // Before the ship is left to its fate: the core, until the score beats the lowest in the table, then crashes.

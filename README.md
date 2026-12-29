@@ -1,6 +1,9 @@
-# Rocket Raid — v1.7
+# Rocket Raid (for macOS and the web) — v1.8
 
-A native macOS remake of the Acornsoft BBC Micro classic **Rocket Raid** (itself inspired by the arcade classic *Scramble*), built to current standards: Retina Metal rendering with HDR bloom, dynamic lighting, procedural terrain and cities, particle effects, haptics, and full controller support.
+A remake of the Acornsoft BBC Micro classic **Rocket Raid** (itself inspired by the arcade classic *Scramble*), written in Swift. There are two versions, made from the same source:
+
+- **macOS:** a native Mac app, ready to [download](https://github.com/Redbreva/Rocket-Raid/releases/latest), built to current standards: Retina Metal rendering with HDR bloom, dynamic lighting, procedural terrain and cities, particle effects, haptics, and full controller support.
+- **Web:** the same game in a browser, on a Mac, Windows or Linux computer. You build it yourself: see [Web/README.md](Web/README.md).
 
 The ground scrolls continuously. Fly low through six hostile sectors with a forward laser and gravity bombs.
 Bomb or shoot fuel depots to keep your tanks topped up, and destroy the command core at the end of the fortress.
@@ -19,7 +22,8 @@ Bomb or shoot fuel depots to keep your tanks topped up, and destroy the command 
 
 | Release | What | Files |
 |---|---|---|
-| **v1.7** | Click to start with the mouse (this code) | `Rocket-Raid-v1.7-macOS-arm64.dmg`, `Rocket-Raid-v1.7-macOS-arm64.zip` |
+| **v1.8** | Engine rumble only with the controller (this code) | `Rocket-Raid-v1.8-macOS-arm64.dmg`, `Rocket-Raid-v1.8-macOS-arm64.zip` |
+| **v1.7** | Click to start with the mouse | `Rocket-Raid-v1.7-macOS-arm64.dmg`, `Rocket-Raid-v1.7-macOS-arm64.zip` |
 | **v1.6** | Clearer title page and a clean start | `Rocket-Raid-v1.6-macOS-arm64.dmg`, `Rocket-Raid-v1.6-macOS-arm64.zip` |
 | **v1.5** | Remembered display | `Rocket-Raid-v1.5-macOS-arm64.dmg`, `Rocket-Raid-v1.5-macOS-arm64.zip` |
 | **v1.4** | Controller pause and low-battery warning | `Rocket-Raid-v1.4-macOS-arm64.dmg`, `Rocket-Raid-v1.4-macOS-arm64.zip` |
@@ -28,14 +32,19 @@ Bomb or shoot fuel depots to keep your tanks topped up, and destroy the command 
 | **v1.1** | Renamed to Rocket Raid | `Rocket-Raid-v1.1-macOS-arm64.dmg`, `Rocket-Raid-v1.1-macOS-arm64.zip` |
 | **v1.0** | First release, as Sortie | `Sortie-v1.0-macOS-arm64.dmg`, `Sortie-v1.0-macOS-arm64.zip` |
 
-1. Download `Rocket-Raid-v1.7-macOS-arm64.dmg` (or the `.zip`) from the
+1. Download `Rocket-Raid-v1.8-macOS-arm64.dmg` (or the `.zip`) from the
    [Releases](https://github.com/Redbreva/Rocket-Raid/releases) page. It needs a Mac with Apple silicon and macOS 14 or later.
 2. Open the disk image and drag **Rocket Raid** into **Applications**.
 3. The app is ad-hoc signed, not notarised, so macOS blocks it the first time. Try to open it once, then go to
    **System Settings → Privacy & Security** and click **Open Anyway**. Or run
    `xattr -dr com.apple.quarantine "/Applications/Rocket Raid.app"` in Terminal.
 
-## What's New in v1.7
+## What's New in v1.8
+
+- **No engine rumble with KEYS or MOUSE**: a connected controller kept its faint engine rumble going during a game, whatever was chosen on `F8`. Now you feel it only with JOYSTICK.
+- **A web version**: the game can now also be built to play in a browser (see [Web/README.md](Web/README.md)), with the same engine rumble.
+
+## What Was New in v1.7
 
 - **Click to start**: with MOUSE chosen on `F8`, a click on the picture now starts the game, and closes the High scores, Controls and Briefing pages. The title page says so. With KEYS or JOYSTICK, a click still does nothing.
 
@@ -163,7 +172,7 @@ Render the screenshot set without opening a window:
 Make release packages (DMG, zip, checksums in `~/Developer/Builds/Rocket-Raid/dist/`):
 
 ```zsh
-./package_release.sh 1.7
+./package_release.sh 1.8
 ```
 
 ### In a browser
@@ -187,6 +196,7 @@ Mac downloads, and the Mac app doesn't need it.
 
 ## History
 
+- **v1.8** — A connected controller no longer rumbles with the engine when KEYS or MOUSE is chosen on `F8`. A web version, built from the same source.
 - **v1.7** — With MOUSE chosen on `F8`, a click on the picture starts the game; with KEYS or JOYSTICK it does nothing.
 - **v1.6** — Clearer title page and a clean start: A clearer title page: the lettering stands on dark panels, so the scene no longer shows through it. A clean start: the key or button that starts a game is no longer also taken as your first move or shot in it.
 - **v1.5** — The game starts in the BBC Micro picture the first time and remembers the display last chosen with `F12`.
